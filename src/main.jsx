@@ -29,7 +29,7 @@ function Brand() {
 
 function PetPhoto({ pet }) {
   const [broken, setBroken] = useState(false);
-  return pet.image && !broken ? <img loading="lazy" decoding="async" src={pet.image} alt={pet.name + ', a rescue ' + pet.species.toLowerCase()} onError={() => setBroken(true)} /> : <div className="photo-placeholder"><PawPrint size={50} /></div>;
+  return pet.image && !broken ? <img loading="lazy" decoding="async" src={pet.image.replace(/^\/images\/(maple|mochi|finn)\.jpg$/, '/images/$1.webp')} alt={pet.name + ', a rescue ' + pet.species.toLowerCase()} onError={() => setBroken(true)} /> : <div className="photo-placeholder"><PawPrint size={50} /></div>;
 }
 
 function Modal({ title, close, children }) {
@@ -278,7 +278,7 @@ function App() {
           <p>Meet rescued dogs and cats in the GTA who are ready for a second chance and a place to call home.</p>
           <a className="primary" href="#pets">Meet the pets <ArrowDown size={18} /></a>
         </div>
-        <div className="hero-photo"><img src="/images/hero.jpg" alt="Golden retriever puppy looking toward the camera" /></div>
+        <div className="hero-photo"><img src="/images/hero.webp" alt="Golden retriever puppy looking toward the camera" /></div>
       </section>
       <section className="pets-section" id="pets"><div className="wrap">
         <div className="section-head"><div><h2>Meet the pets</h2><p>Browse dogs and cats listed by rescue staff.</p></div>
@@ -296,7 +296,7 @@ function App() {
       </div></section>
     </main>}
 
-    <footer><div className="wrap footer"><div onClick={() => setPage("browse")}><Brand /></div><p>COMP229 student prototype · {preview ? 'Catalog preview' : 'Demo listings'}</p></div></footer>
+    <footer><div className="wrap footer"><div onClick={() => setPage("browse")}><Brand /></div><p>COMP229 student prototype · {preview ? 'Catalog preview' : 'Final release'}</p></div></footer>
     {accountForm && <AccountForm mode={accountForm} close={() => setAccountForm(null)} onLogin={signIn} />}
     {editor && <ListingEditor pet={editor} close={() => setEditor(null)} save={save} />}
     {selected && <Modal title={'Meet ' + selected.name} close={() => setSelected(null)}><div className="detail-photo"><PetPhoto pet={selected} /></div><p className="pet-meta">{selected.species} · {selected.age} · {selected.status}</p><p className="location"><MapPin size={16} />{selected.location}</p><p>{selected.description}</p></Modal>}
